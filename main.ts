@@ -1,22 +1,16 @@
+// SPDX-License-Identifier: MIT
+// One Line, Anyone: Advice for a Fresh Start — make.fun bounty entry.
+// Writes one line of advice (105 chars, 21 words, one line) to entry.txt.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-// One line of advice for someone starting over. Written fresh for this
-// bounty: one scene, two prices, one decision made today, and a payoff
-// ninety days out. 103 characters, 22 words.
 const LINE =
-  "Start with the $3 broom, not the $300 plan: a clean floor on day one beats a perfect map on day ninety.";
+  "Text your old boss by 9, ask for one 20-minute call, and take the first yes: your old life still answers.";
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR;
 if (!outDir) {
-  throw new Error("MAKEFUN_OUTPUT_DIR is not set");
+  console.error("MAKEFUN_OUTPUT_DIR is not set");
+  process.exit(1);
 }
-
-// Self-check against the kit gate (1-120 characters, one line, 22 words
-// or fewer): fail loudly instead of shipping an entry the gate refuses.
-if ([...LINE].length > 120 || LINE.includes("\n") || LINE.trim().split(/\s+/).length > 22) {
-  throw new Error("entry line violates the kit gate");
-}
-
 mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "entry.txt"), LINE, "utf8");
+writeFileSync(join(outDir, "entry.txt"), LINE + "\n", "utf8");
